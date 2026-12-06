@@ -1,0 +1,397 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "plan_lab.plan_lab_ext_customers_1796305155950",
+          "parsedQuery": {
+            "$and": [
+              {
+                "_id": {
+                  "$lte": {
+                    "$numberInt": "20"
+                  }
+                }
+              },
+              {
+                "_id": {
+                  "$gte": {
+                    "$numberInt": "1"
+                  }
+                }
+              }
+            ]
+          },
+          "indexFilterSet": false,
+          "queryHash": "2D1BFD61",
+          "planCacheShapeHash": "2D1BFD61",
+          "planCacheKey": "6C36708C",
+          "optimizationTimeMillis": {
+            "$numberInt": "0"
+          },
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "PROJECTION_COVERED",
+            "transformBy": {
+              "_id": {
+                "$numberInt": "1"
+              }
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "_id": {
+                  "$numberInt": "1"
+                }
+              },
+              "indexName": "_id_",
+              "isMultiKey": false,
+              "isUnique": true,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": {
+                "$numberInt": "2"
+              },
+              "direction": "forward",
+              "indexBounds": {
+                "_id": [
+                  "[1, 20]"
+                ]
+              }
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": {
+            "$numberInt": "20"
+          },
+          "executionTimeMillis": {
+            "$numberInt": "4"
+          },
+          "totalKeysExamined": {
+            "$numberInt": "20"
+          },
+          "totalDocsExamined": {
+            "$numberInt": "0"
+          },
+          "executionStages": {
+            "isCached": false,
+            "stage": "PROJECTION_COVERED",
+            "nReturned": {
+              "$numberInt": "20"
+            },
+            "executionTimeMillisEstimate": {
+              "$numberInt": "0"
+            },
+            "works": {
+              "$numberInt": "21"
+            },
+            "advanced": {
+              "$numberInt": "20"
+            },
+            "needTime": {
+              "$numberInt": "0"
+            },
+            "needYield": {
+              "$numberInt": "0"
+            },
+            "saveState": {
+              "$numberInt": "1"
+            },
+            "restoreState": {
+              "$numberInt": "1"
+            },
+            "isEOF": {
+              "$numberInt": "1"
+            },
+            "transformBy": {
+              "_id": {
+                "$numberInt": "1"
+              }
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nReturned": {
+                "$numberInt": "20"
+              },
+              "executionTimeMillisEstimate": {
+                "$numberInt": "0"
+              },
+              "works": {
+                "$numberInt": "21"
+              },
+              "advanced": {
+                "$numberInt": "20"
+              },
+              "needTime": {
+                "$numberInt": "0"
+              },
+              "needYield": {
+                "$numberInt": "0"
+              },
+              "saveState": {
+                "$numberInt": "1"
+              },
+              "restoreState": {
+                "$numberInt": "1"
+              },
+              "isEOF": {
+                "$numberInt": "1"
+              },
+              "keyPattern": {
+                "_id": {
+                  "$numberInt": "1"
+                }
+              },
+              "indexName": "_id_",
+              "isMultiKey": false,
+              "isUnique": true,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": {
+                "$numberInt": "2"
+              },
+              "direction": "forward",
+              "indexBounds": {
+                "_id": [
+                  "[1, 20]"
+                ]
+              },
+              "keysExamined": {
+                "$numberInt": "20"
+              },
+              "seeks": {
+                "$numberInt": "1"
+              },
+              "dupsTested": {
+                "$numberInt": "0"
+              },
+              "dupsDropped": {
+                "$numberInt": "0"
+              }
+            }
+          }
+        }
+      },
+      "nReturned": {
+        "$numberLong": "20"
+      },
+      "executionTimeMillisEstimate": {
+        "$numberLong": "0"
+      }
+    },
+    {
+      "$lookup": {
+        "from": "plan_lab_ext_orders_1796305155950",
+        "as": "stats",
+        "let": {
+          "customerId": "$_id"
+        },
+        "pipeline": [
+          {
+            "$match": {
+              "$expr": {
+                "$eq": [
+                  "$customer_id",
+                  "$$customerId"
+                ]
+              }
+            }
+          },
+          {
+            "$count": "n"
+          }
+        ]
+      },
+      "totalDocsExamined": {
+        "$numberLong": "200"
+      },
+      "totalKeysExamined": {
+        "$numberLong": "200"
+      },
+      "collectionScans": {
+        "$numberLong": "0"
+      },
+      "indexesUsed": [
+        "customer_idx"
+      ],
+      "nReturned": {
+        "$numberLong": "20"
+      },
+      "executionTimeMillisEstimate": {
+        "$numberLong": "4"
+      }
+    },
+    {
+      "$project": {
+        "id": "$_id",
+        "order_count": {
+          "$ifNull": [
+            {
+              "$arrayElemAt": [
+                "$stats.n",
+                {
+                  "$const": {
+                    "$numberInt": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "$const": {
+                "$numberInt": "0"
+              }
+            }
+          ]
+        },
+        "_id": false
+      },
+      "nReturned": {
+        "$numberLong": "20"
+      },
+      "executionTimeMillisEstimate": {
+        "$numberLong": "4"
+      }
+    }
+  ],
+  "queryShapeHash": "6A1B759D86EB8FF85F6F92405883398CA21B89D8FEB4965F007C0C4580332ED2",
+  "serverInfo": {
+    "host": "ac-pwqw8ua-shard-00-02.oohjw7c.mongodb.net",
+    "port": {
+      "$numberInt": "27017"
+    },
+    "version": "8.0.39-patch-a3d00565977",
+    "gitVersion": "006f5e693ffeb7c76a8833334050a8ff648c2985"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalQueryFacetMaxOutputDocSizeBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": {
+      "$numberInt": "16793600"
+    },
+    "internalDocumentSourceGroupMaxMemoryBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalQueryMaxBlockingSortMemoryUsageBytes": {
+      "$numberInt": "33554432"
+    },
+    "internalQueryProhibitBlockingMergeOnMongoS": {
+      "$numberInt": "0"
+    },
+    "internalQueryMaxAddToSetBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": {
+      "$numberInt": "1"
+    }
+  },
+  "command": {
+    "aggregate": "plan_lab_ext_customers_1796305155950",
+    "pipeline": [
+      {
+        "$match": {
+          "_id": {
+            "$gte": {
+              "$numberInt": "1"
+            },
+            "$lte": {
+              "$numberInt": "20"
+            }
+          }
+        }
+      },
+      {
+        "$lookup": {
+          "from": "plan_lab_ext_orders_1796305155950",
+          "let": {
+            "customerId": "$_id"
+          },
+          "pipeline": [
+            {
+              "$match": {
+                "$expr": {
+                  "$eq": [
+                    "$customer_id",
+                    "$$customerId"
+                  ]
+                }
+              }
+            },
+            {
+              "$count": "n"
+            }
+          ],
+          "as": "stats"
+        }
+      },
+      {
+        "$project": {
+          "_id": {
+            "$numberInt": "0"
+          },
+          "id": "$_id",
+          "order_count": {
+            "$ifNull": [
+              {
+                "$arrayElemAt": [
+                  "$stats.n",
+                  {
+                    "$numberInt": "0"
+                  }
+                ]
+              },
+              {
+                "$numberInt": "0"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "cursor": {},
+    "$db": "plan_lab"
+  },
+  "ok": {
+    "$numberInt": "1"
+  },
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796305459,
+        "i": 6
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "6ivU6MQ4s8c8QITYqoBb5EoThhA=",
+          "subType": "00"
+        }
+      },
+      "keyId": {
+        "$numberLong": "7662837988165943374"
+      }
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796305459,
+      "i": 6
+    }
+  }
+}

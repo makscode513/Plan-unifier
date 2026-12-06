@@ -1,0 +1,7 @@
+-> Nested loop inner join  (cost=29.6 rows=20) (actual time=3.3..3.31 rows=10 loops=1)
+    -> Filter: (a.id between 1 and 10)  (cost=2.57 rows=10) (actual time=0.013..0.0163 rows=10 loops=1)
+        -> Index range scan on a using PRIMARY over (1 <= id <= 10)  (cost=2.57 rows=10) (actual time=0.0123..0.0143 rows=10 loops=1)
+    -> Index lookup on g using <auto_key0> (status = a.`status`)  (cost=2998..3000 rows=10) (actual time=0.329..0.329 rows=1 loops=10)
+        -> Materialize  (cost=2998..2998 rows=2) (actual time=3.28..3.28 rows=2 loops=1)
+            -> Group aggregate: count(0)  (cost=2997 rows=2) (actual time=3.22..3.25 rows=2 loops=1)
+                -> Covering index scan on plan_lab_ext_orders using plan_lab_ext_orders_status_idx  (cost=1093 rows=8262) (actual time=0.114..1.89 rows=10000 loops=1)

@@ -1,0 +1,4 @@
+-> Sort: order_count DESC  (actual time=10.1..10.1 rows=2 loops=1)
+    -> Stream results  (cost=2977 rows=2) (actual time=10..10.1 rows=2 loops=1)
+        -> Group aggregate: count(0)  (cost=2977 rows=2) (actual time=10..10.1 rows=2 loops=1)
+            -> Covering index scan on plan_lab_ext_orders using plan_lab_ext_orders_status_idx  (cost=1073 rows=8262) (actual time=0.288..8.67 rows=10000 loops=1)

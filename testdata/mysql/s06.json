@@ -1,0 +1,49 @@
+{
+  "json_schema_version": "2.0",
+  "query": "/* select#1 */ select `test`.`plan_lab_ext_orders`.`status` AS `status`,count(0) AS `order_count` from `test`.`plan_lab_ext_orders` group by `test`.`plan_lab_ext_orders`.`status` order by `order_count` desc",
+  "query_plan": {
+    "access_type": "sort",
+    "inputs": [
+      {
+        "access_type": "stream",
+        "estimated_rows": 2.0,
+        "estimated_total_cost": 2976.6218211298856,
+        "inputs": [
+          {
+            "access_type": "aggregate",
+            "estimated_rows": 2.0,
+            "estimated_total_cost": 2976.6218211298856,
+            "functions": [
+              "count(0)"
+            ],
+            "group_by": true,
+            "inputs": [
+              {
+                "access_type": "index",
+                "covering": true,
+                "estimated_rows": 8262.0,
+                "estimated_total_cost": 1072.9351851851852,
+                "index_access_type": "index_scan",
+                "index_name": "plan_lab_ext_orders_status_idx",
+                "operation": "Covering index scan on plan_lab_ext_orders using plan_lab_ext_orders_status_idx",
+                "schema_name": "test",
+                "table_name": "plan_lab_ext_orders",
+                "used_columns": [
+                  "id",
+                  "status"
+                ]
+              }
+            ],
+            "operation": "Group aggregate: count(0)"
+          }
+        ],
+        "operation": "Stream results"
+      }
+    ],
+    "operation": "Sort: order_count DESC",
+    "sort_fields": [
+      "order_count DESC"
+    ]
+  },
+  "query_type": "select"
+}

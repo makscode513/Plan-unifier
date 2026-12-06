@@ -1,0 +1,287 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "plan_lab.plan_lab_ext_orders_1796305155950",
+    "parsedQuery": {},
+    "indexFilterSet": false,
+    "queryHash": "28B504A9",
+    "planCacheShapeHash": "28B504A9",
+    "planCacheKey": "18D93B6D",
+    "optimizationTimeMillis": {
+      "$numberInt": "0"
+    },
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "amount": {
+          "$numberInt": "1"
+        },
+        "payload": {
+          "$numberInt": "1"
+        }
+      },
+      "inputStage": {
+        "stage": "SORT",
+        "sortPattern": {
+          "amount": {
+            "$numberInt": "-1"
+          },
+          "_id": {
+            "$numberInt": "1"
+          }
+        },
+        "memLimit": {
+          "$numberInt": "33554432"
+        },
+        "limitAmount": {
+          "$numberInt": "10"
+        },
+        "type": "simple",
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "direction": "forward"
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": {
+      "$numberInt": "10"
+    },
+    "executionTimeMillis": {
+      "$numberInt": "8"
+    },
+    "totalKeysExamined": {
+      "$numberInt": "0"
+    },
+    "totalDocsExamined": {
+      "$numberInt": "10000"
+    },
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": {
+        "$numberInt": "10"
+      },
+      "executionTimeMillisEstimate": {
+        "$numberInt": "6"
+      },
+      "works": {
+        "$numberInt": "10012"
+      },
+      "advanced": {
+        "$numberInt": "10"
+      },
+      "needTime": {
+        "$numberInt": "10001"
+      },
+      "needYield": {
+        "$numberInt": "0"
+      },
+      "saveState": {
+        "$numberInt": "0"
+      },
+      "restoreState": {
+        "$numberInt": "0"
+      },
+      "isEOF": {
+        "$numberInt": "1"
+      },
+      "transformBy": {
+        "amount": {
+          "$numberInt": "1"
+        },
+        "payload": {
+          "$numberInt": "1"
+        }
+      },
+      "inputStage": {
+        "stage": "SORT",
+        "nReturned": {
+          "$numberInt": "10"
+        },
+        "executionTimeMillisEstimate": {
+          "$numberInt": "6"
+        },
+        "works": {
+          "$numberInt": "10012"
+        },
+        "advanced": {
+          "$numberInt": "10"
+        },
+        "needTime": {
+          "$numberInt": "10001"
+        },
+        "needYield": {
+          "$numberInt": "0"
+        },
+        "saveState": {
+          "$numberInt": "0"
+        },
+        "restoreState": {
+          "$numberInt": "0"
+        },
+        "isEOF": {
+          "$numberInt": "1"
+        },
+        "sortPattern": {
+          "amount": {
+            "$numberInt": "-1"
+          },
+          "_id": {
+            "$numberInt": "1"
+          }
+        },
+        "memLimit": {
+          "$numberInt": "33554432"
+        },
+        "limitAmount": {
+          "$numberInt": "10"
+        },
+        "type": "simple",
+        "totalDataSizeSorted": {
+          "$numberInt": "4160"
+        },
+        "usedDisk": false,
+        "spills": {
+          "$numberInt": "0"
+        },
+        "spilledDataStorageSize": {
+          "$numberInt": "0"
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "nReturned": {
+            "$numberInt": "10000"
+          },
+          "executionTimeMillisEstimate": {
+            "$numberInt": "3"
+          },
+          "works": {
+            "$numberInt": "10001"
+          },
+          "advanced": {
+            "$numberInt": "10000"
+          },
+          "needTime": {
+            "$numberInt": "0"
+          },
+          "needYield": {
+            "$numberInt": "0"
+          },
+          "saveState": {
+            "$numberInt": "0"
+          },
+          "restoreState": {
+            "$numberInt": "0"
+          },
+          "isEOF": {
+            "$numberInt": "1"
+          },
+          "direction": "forward",
+          "docsExamined": {
+            "$numberInt": "10000"
+          }
+        }
+      }
+    }
+  },
+  "queryShapeHash": "72060F09AE10442AEBE60F6A052913935DDC3A074AEC097369883BE1AA99A18F",
+  "command": {
+    "find": "plan_lab_ext_orders_1796305155950",
+    "filter": {},
+    "sort": {
+      "amount": {
+        "$numberInt": "-1"
+      },
+      "_id": {
+        "$numberInt": "1"
+      }
+    },
+    "projection": {
+      "amount": {
+        "$numberInt": "1"
+      },
+      "payload": {
+        "$numberInt": "1"
+      }
+    },
+    "limit": {
+      "$numberInt": "10"
+    },
+    "$db": "plan_lab"
+  },
+  "serverInfo": {
+    "host": "ac-pwqw8ua-shard-00-02.oohjw7c.mongodb.net",
+    "port": {
+      "$numberInt": "27017"
+    },
+    "version": "8.0.39-patch-a3d00565977",
+    "gitVersion": "006f5e693ffeb7c76a8833334050a8ff648c2985"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalQueryFacetMaxOutputDocSizeBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": {
+      "$numberInt": "16793600"
+    },
+    "internalDocumentSourceGroupMaxMemoryBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalQueryMaxBlockingSortMemoryUsageBytes": {
+      "$numberInt": "33554432"
+    },
+    "internalQueryProhibitBlockingMergeOnMongoS": {
+      "$numberInt": "0"
+    },
+    "internalQueryMaxAddToSetBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": {
+      "$numberInt": "1"
+    }
+  },
+  "ok": {
+    "$numberInt": "1"
+  },
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796305393,
+        "i": 4
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "Y/R52iFvtffFzAY1OXJ9KQGOBZo=",
+          "subType": "00"
+        }
+      },
+      "keyId": {
+        "$numberLong": "7662837988165943374"
+      }
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796305393,
+      "i": 4
+    }
+  }
+}

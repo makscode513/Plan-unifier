@@ -1,0 +1,41 @@
+{
+  "json_schema_version": "2.0",
+  "query": "/* select#1 */ select `test`.`plan_lab_ext_orders`.`id` AS `id`,`test`.`plan_lab_ext_orders`.`amount` AS `amount`,`test`.`plan_lab_ext_orders`.`payload` AS `payload` from `test`.`plan_lab_ext_orders` order by `test`.`plan_lab_ext_orders`.`amount` desc,`test`.`plan_lab_ext_orders`.`id` limit 10",
+  "query_plan": {
+    "access_type": "limit",
+    "estimated_rows": 10.0,
+    "estimated_total_cost": 1259.9907407407409,
+    "inputs": [
+      {
+        "access_type": "sort",
+        "estimated_rows": 8262.0,
+        "estimated_total_cost": 1259.9907407407409,
+        "inputs": [
+          {
+            "access_type": "table",
+            "estimated_rows": 8262.0,
+            "estimated_total_cost": 1259.9907407407409,
+            "operation": "Table scan on plan_lab_ext_orders",
+            "schema_name": "test",
+            "table_name": "plan_lab_ext_orders",
+            "used_columns": [
+              "id",
+              "amount",
+              "payload"
+            ]
+          }
+        ],
+        "operation": "Sort: plan_lab_ext_orders.amount DESC, plan_lab_ext_orders.id, limit input to 10 row(s) per chunk",
+        "per_chunk_limit": 10,
+        "sort_fields": [
+          "plan_lab_ext_orders.amount DESC",
+          "plan_lab_ext_orders.id"
+        ]
+      }
+    ],
+    "limit": 10,
+    "limit_offset": 0,
+    "operation": "Limit: 10 row(s)"
+  },
+  "query_type": "select"
+}

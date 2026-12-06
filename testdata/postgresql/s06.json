@@ -1,0 +1,130 @@
+[
+  {
+    "Execution Time": 2.819,
+    "Plan": {
+      "Actual Loops": 1,
+      "Actual Rows": 2.0,
+      "Actual Startup Time": 2.797,
+      "Actual Total Time": 2.797,
+      "Async Capable": false,
+      "Disabled": false,
+      "Local Dirtied Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Written Blocks": 0,
+      "Node Type": "Sort",
+      "Output": [
+        "status",
+        "(count(*))"
+      ],
+      "Parallel Aware": false,
+      "Plan Rows": 2,
+      "Plan Width": 14,
+      "Plans": [
+        {
+          "Actual Loops": 1,
+          "Actual Rows": 2.0,
+          "Actual Startup Time": 2.786,
+          "Actual Total Time": 2.787,
+          "Async Capable": false,
+          "Disabled": false,
+          "Disk Usage": 0,
+          "Group Key": [
+            "plan_lab_ext_orders.status"
+          ],
+          "HashAgg Batches": 1,
+          "Local Dirtied Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Written Blocks": 0,
+          "Node Type": "Aggregate",
+          "Output": [
+            "status",
+            "count(*)"
+          ],
+          "Parallel Aware": false,
+          "Parent Relationship": "Outer",
+          "Partial Mode": "Simple",
+          "Peak Memory Usage": 32,
+          "Plan Rows": 2,
+          "Plan Width": 14,
+          "Planned Partitions": 0,
+          "Plans": [
+            {
+              "Actual Loops": 1,
+              "Actual Rows": 10000.0,
+              "Actual Startup Time": 0.005,
+              "Actual Total Time": 0.984,
+              "Alias": "plan_lab_ext_orders",
+              "Async Capable": false,
+              "Disabled": false,
+              "Local Dirtied Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Written Blocks": 0,
+              "Node Type": "Seq Scan",
+              "Output": [
+                "id",
+                "customer_id",
+                "status",
+                "amount",
+                "payload"
+              ],
+              "Parallel Aware": false,
+              "Parent Relationship": "Outer",
+              "Plan Rows": 10000,
+              "Plan Width": 6,
+              "Relation Name": "plan_lab_ext_orders",
+              "Schema": "public",
+              "Shared Dirtied Blocks": 0,
+              "Shared Hit Blocks": 313,
+              "Shared Read Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Startup Cost": 0.0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Total Cost": 413.0
+            }
+          ],
+          "Shared Dirtied Blocks": 0,
+          "Shared Hit Blocks": 313,
+          "Shared Read Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Startup Cost": 463.0,
+          "Strategy": "Hashed",
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Total Cost": 463.02
+        }
+      ],
+      "Shared Dirtied Blocks": 0,
+      "Shared Hit Blocks": 316,
+      "Shared Read Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Sort Key": [
+        "(count(*)) DESC"
+      ],
+      "Sort Method": "quicksort",
+      "Sort Space Type": "Memory",
+      "Sort Space Used": 25,
+      "Startup Cost": 463.03,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Total Cost": 463.03
+    },
+    "Planning": {
+      "Local Dirtied Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Written Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Hit Blocks": 13,
+      "Shared Read Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.071,
+    "Triggers": []
+  }
+]

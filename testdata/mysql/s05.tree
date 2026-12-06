@@ -1,0 +1,3 @@
+-> Limit: 10 row(s)  (cost=1260 rows=10) (actual time=25.4..25.4 rows=10 loops=1)
+    -> Sort: plan_lab_ext_orders.amount DESC, plan_lab_ext_orders.id, limit input to 10 row(s) per chunk  (cost=1260 rows=8262) (actual time=25.4..25.4 rows=10 loops=1)
+        -> Table scan on plan_lab_ext_orders  (cost=1260 rows=8262) (actual time=0.375..24.1 rows=10000 loops=1)

@@ -1,0 +1,260 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "plan_lab.plan_lab_ext_orders_1796305155950",
+    "parsedQuery": {
+      "status": {
+        "$eq": "RARE"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "58BEA960",
+    "planCacheShapeHash": "58BEA960",
+    "planCacheKey": "1197CBC0",
+    "optimizationTimeMillis": {
+      "$numberInt": "0"
+    },
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_COVERED",
+      "transformBy": {
+        "_id": {
+          "$numberInt": "0"
+        },
+        "status": {
+          "$numberInt": "1"
+        }
+      },
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "status": {
+            "$numberInt": "1"
+          }
+        },
+        "indexName": "status_idx",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "status": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": {
+          "$numberInt": "2"
+        },
+        "direction": "forward",
+        "indexBounds": {
+          "status": [
+            "[\"RARE\", \"RARE\"]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": {
+      "$numberInt": "100"
+    },
+    "executionTimeMillis": {
+      "$numberInt": "0"
+    },
+    "totalKeysExamined": {
+      "$numberInt": "100"
+    },
+    "totalDocsExamined": {
+      "$numberInt": "0"
+    },
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_COVERED",
+      "nReturned": {
+        "$numberInt": "100"
+      },
+      "executionTimeMillisEstimate": {
+        "$numberInt": "0"
+      },
+      "works": {
+        "$numberInt": "101"
+      },
+      "advanced": {
+        "$numberInt": "100"
+      },
+      "needTime": {
+        "$numberInt": "0"
+      },
+      "needYield": {
+        "$numberInt": "0"
+      },
+      "saveState": {
+        "$numberInt": "0"
+      },
+      "restoreState": {
+        "$numberInt": "0"
+      },
+      "isEOF": {
+        "$numberInt": "1"
+      },
+      "transformBy": {
+        "_id": {
+          "$numberInt": "0"
+        },
+        "status": {
+          "$numberInt": "1"
+        }
+      },
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": {
+          "$numberInt": "100"
+        },
+        "executionTimeMillisEstimate": {
+          "$numberInt": "0"
+        },
+        "works": {
+          "$numberInt": "101"
+        },
+        "advanced": {
+          "$numberInt": "100"
+        },
+        "needTime": {
+          "$numberInt": "0"
+        },
+        "needYield": {
+          "$numberInt": "0"
+        },
+        "saveState": {
+          "$numberInt": "0"
+        },
+        "restoreState": {
+          "$numberInt": "0"
+        },
+        "isEOF": {
+          "$numberInt": "1"
+        },
+        "keyPattern": {
+          "status": {
+            "$numberInt": "1"
+          }
+        },
+        "indexName": "status_idx",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "status": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": {
+          "$numberInt": "2"
+        },
+        "direction": "forward",
+        "indexBounds": {
+          "status": [
+            "[\"RARE\", \"RARE\"]"
+          ]
+        },
+        "keysExamined": {
+          "$numberInt": "100"
+        },
+        "seeks": {
+          "$numberInt": "1"
+        },
+        "dupsTested": {
+          "$numberInt": "0"
+        },
+        "dupsDropped": {
+          "$numberInt": "0"
+        }
+      }
+    }
+  },
+  "queryShapeHash": "41739D6BCEC22519E1BCCB07814F270DEDE135DB4BAE4DF12256D1E1A096517C",
+  "command": {
+    "find": "plan_lab_ext_orders_1796305155950",
+    "filter": {
+      "status": "RARE"
+    },
+    "projection": {
+      "_id": {
+        "$numberInt": "0"
+      },
+      "status": {
+        "$numberInt": "1"
+      }
+    },
+    "$db": "plan_lab"
+  },
+  "serverInfo": {
+    "host": "ac-pwqw8ua-shard-00-02.oohjw7c.mongodb.net",
+    "port": {
+      "$numberInt": "27017"
+    },
+    "version": "8.0.39-patch-a3d00565977",
+    "gitVersion": "006f5e693ffeb7c76a8833334050a8ff648c2985"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalQueryFacetMaxOutputDocSizeBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": {
+      "$numberInt": "16793600"
+    },
+    "internalDocumentSourceGroupMaxMemoryBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalQueryMaxBlockingSortMemoryUsageBytes": {
+      "$numberInt": "33554432"
+    },
+    "internalQueryProhibitBlockingMergeOnMongoS": {
+      "$numberInt": "0"
+    },
+    "internalQueryMaxAddToSetBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": {
+      "$numberInt": "104857600"
+    },
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": {
+      "$numberInt": "1"
+    }
+  },
+  "ok": {
+    "$numberInt": "1"
+  },
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796305393,
+        "i": 4
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "Y/R52iFvtffFzAY1OXJ9KQGOBZo=",
+          "subType": "00"
+        }
+      },
+      "keyId": {
+        "$numberLong": "7662837988165943374"
+      }
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796305393,
+      "i": 4
+    }
+  }
+}

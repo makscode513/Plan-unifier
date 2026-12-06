@@ -1,0 +1,110 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "plan_lab.plan_lab_orders",
+    "parsedQuery": {
+      "status": {
+        "$eq": "RARE"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "5D6543D9",
+    "planCacheShapeHash": "5D6543D9",
+    "planCacheKey": "405CB45D",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "status": {
+          "$eq": "RARE"
+        }
+      },
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 100,
+    "executionTimeMillis": 7,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 10000,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "status": {
+          "$eq": "RARE"
+        }
+      },
+      "nReturned": 100,
+      "executionTimeMillisEstimate": 5,
+      "works": 10001,
+      "advanced": 100,
+      "needTime": 9900,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "direction": "forward",
+      "docsExamined": 10000
+    }
+  },
+  "queryShapeHash": "FDABFC8A59FCD23ED8D9840A25B96E3B4434BE9919D4A12FC1220F3457AE4D89",
+  "command": {
+    "find": "plan_lab_orders",
+    "filter": {
+      "status": "RARE"
+    },
+    "$db": "plan_lab"
+  },
+  "serverInfo": {
+    "host": "ac-pwqw8ua-shard-00-02.oohjw7c.mongodb.net",
+    "port": 27017,
+    "version": "8.0.39-patch-a3d00565977",
+    "gitVersion": "006f5e693ffeb7c76a8833334050a8ff648c2985"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 16793600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 33554432,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1,
+  "$clusterTime": {
+    "clusterTime": {
+      "$timestamp": {
+        "t": 1796298840,
+        "i": 696
+      }
+    },
+    "signature": {
+      "hash": {
+        "$binary": {
+          "base64": "Jx3UJ9O1n9JuAfJWNpOXavtrMmY=",
+          "subType": "00"
+        }
+      },
+      "keyId": {
+        "$numberLong": "7662837988165943374"
+      }
+    }
+  },
+  "operationTime": {
+    "$timestamp": {
+      "t": 1796298840,
+      "i": 696
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "json_schema_version": "2.0",
+  "query": "/* select#1 */ select `g`.`status` AS `status`,`g`.`order_count` AS `order_count`,`a`.`id` AS `id` from (/* select#2 */ select `test`.`plan_lab_ext_orders`.`status` AS `status`,count(0) AS `order_count` from `test`.`plan_lab_ext_orders` group by `test`.`plan_lab_ext_orders`.`status`) `g` join `test`.`plan_lab_ext_orders` `a` where ((`g`.`status` = `a`.`status`) and (`a`.`id` between 1 and 10))",
+  "query_plan": {
+    "access_type": "join",
+    "estimated_rows": 20.0,
+    "estimated_total_cost": 29.578253630817297,
+    "inputs": [
+      {
+        "access_type": "filter",
+        "condition": "(a.id between 1 and 10)",
+        "estimated_rows": 10.0,
+        "estimated_total_cost": 2.5722003620521594,
+        "filter_columns": [
+          "a.id"
+        ],
+        "inputs": [
+          {
+            "access_type": "index",
+            "alias": "a",
+            "covering": false,
+            "estimated_rows": 10.0,
+            "estimated_total_cost": 2.5722003620521594,
+            "index_access_type": "index_range_scan",
+            "index_name": "PRIMARY",
+            "key_columns": [
+              "id"
+            ],
+            "operation": "Index range scan on a using PRIMARY over (1 <= id <= 10)",
+            "ranges": [
+              "(1 <= id <= 10)"
+            ],
+            "schema_name": "test",
+            "table_name": "plan_lab_ext_orders",
+            "used_columns": [
+              "id",
+              "status"
+            ]
+          }
+        ],
+        "operation": "Filter: (a.id between 1 and 10)"
+      },
+      {
+        "access_type": "index",
+        "covering": false,
+        "estimated_first_row_cost": 2997.8296876600107,
+        "estimated_rows": 10.002421307506053,
+        "estimated_total_cost": 3000.170317199962,
+        "index_access_type": "index_lookup",
+        "index_name": "<auto_key0>",
+        "inputs": [
+          {
+            "access_type": "materialize",
+            "estimated_first_row_cost": 2997.5696876600105,
+            "estimated_rows": 2.0,
+            "estimated_total_cost": 2997.5696876600105,
+            "inputs": [
+              {
+                "access_type": "aggregate",
+                "estimated_rows": 2.0,
+                "estimated_total_cost": 2997.108858166923,
+                "functions": [
+                  "count(0)"
+                ],
+                "group_by": true,
+                "inputs": [
+                  {
+                    "access_type": "index",
+                    "covering": true,
+                    "estimated_rows": 8262.0,
+                    "estimated_total_cost": 1093.4222222222222,
+                    "index_access_type": "index_scan",
+                    "index_name": "plan_lab_ext_orders_status_idx",
+                    "operation": "Covering index scan on plan_lab_ext_orders using plan_lab_ext_orders_status_idx",
+                    "schema_name": "test",
+                    "table_name": "plan_lab_ext_orders",
+                    "used_columns": [
+                      "id",
+                      "status"
+                    ]
+                  }
+                ],
+                "operation": "Group aggregate: count(0)"
+              }
+            ],
+            "operation": "Materialize"
+          }
+        ],
+        "key_columns": [
+          "status"
+        ],
+        "lookup_condition": "status = a.`status`",
+        "lookup_references": [
+          "test.a.status"
+        ],
+        "operation": "Index lookup on g using <auto_key0> (status = a.`status`)",
+        "table_name": "g",
+        "used_columns": [
+          "status",
+          "order_count"
+        ]
+      }
+    ],
+    "join_algorithm": "nested_loop",
+    "join_type": "inner join",
+    "operation": "Nested loop inner join"
+  },
+  "query_type": "select"
+}

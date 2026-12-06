@@ -1,0 +1,1 @@
+-> Covering index lookup on plan_lab_ext_orders using plan_lab_ext_orders_status_idx (status = 'RARE')  (cost=10.4 rows=100) (actual time=0.0268..0.0399 rows=100 loops=1)

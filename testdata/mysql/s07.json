@@ -1,0 +1,62 @@
+{
+  "json_schema_version": "2.0",
+  "query": "/* select#1 */ select `o`.`id` AS `order_id`,`c`.`id` AS `customer_id`,`c`.`segment` AS `segment` from `test`.`plan_lab_ext_orders` `o` left join `test`.`plan_lab_ext_customers` `c` on((`c`.`id` = `o`.`customer_id`)) where (`o`.`status` = 'RARE')",
+  "query_plan": {
+    "access_type": "join",
+    "estimated_rows": 100.0,
+    "estimated_total_cost": 149.07407407407408,
+    "inputs": [
+      {
+        "access_type": "index",
+        "alias": "o",
+        "covering": false,
+        "estimated_rows": 100.0,
+        "estimated_total_cost": 64.07407407407408,
+        "index_access_type": "index_lookup",
+        "index_name": "plan_lab_ext_orders_status_idx",
+        "key_columns": [
+          "status"
+        ],
+        "lookup_condition": "status = 'RARE'",
+        "lookup_references": [
+          "const"
+        ],
+        "operation": "Index lookup on o using plan_lab_ext_orders_status_idx (status = 'RARE')",
+        "schema_name": "test",
+        "table_name": "plan_lab_ext_orders",
+        "used_columns": [
+          "id",
+          "customer_id",
+          "status"
+        ]
+      },
+      {
+        "access_type": "index",
+        "alias": "c",
+        "covering": false,
+        "estimated_rows": 1.0,
+        "estimated_total_cost": 0.7510000000000001,
+        "index_access_type": "index_lookup",
+        "index_name": "PRIMARY",
+        "key_columns": [
+          "id"
+        ],
+        "lookup_condition": "id = o.customer_id",
+        "lookup_references": [
+          "test.o.customer_id"
+        ],
+        "operation": "Single-row index lookup on c using PRIMARY (id = o.customer_id)",
+        "schema_name": "test",
+        "table_name": "plan_lab_ext_customers",
+        "used_columns": [
+          "id",
+          "segment"
+        ]
+      }
+    ],
+    "join_algorithm": "nested_loop",
+    "join_type": "left join",
+    "operation": "Nested loop left join"
+  },
+  "query_type": "select"
+}

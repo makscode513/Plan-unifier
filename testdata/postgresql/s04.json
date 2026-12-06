@@ -1,0 +1,55 @@
+[
+  {
+    "Execution Time": 0.119,
+    "Plan": {
+      "Actual Loops": 1,
+      "Actual Rows": 100.0,
+      "Actual Startup Time": 0.036,
+      "Actual Total Time": 0.107,
+      "Alias": "plan_lab_ext_orders",
+      "Async Capable": false,
+      "Disabled": false,
+      "Heap Fetches": 100,
+      "Index Cond": "(plan_lab_ext_orders.status = 'RARE'::text)",
+      "Index Name": "plan_lab_ext_orders_status_idx",
+      "Index Searches": 1,
+      "Local Dirtied Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Written Blocks": 0,
+      "Node Type": "Index Only Scan",
+      "Output": [
+        "status"
+      ],
+      "Parallel Aware": false,
+      "Plan Rows": 100,
+      "Plan Width": 6,
+      "Relation Name": "plan_lab_ext_orders",
+      "Rows Removed by Index Recheck": 0,
+      "Scan Direction": "Forward",
+      "Schema": "public",
+      "Shared Dirtied Blocks": 0,
+      "Shared Hit Blocks": 100,
+      "Shared Read Blocks": 2,
+      "Shared Written Blocks": 0,
+      "Startup Cost": 0.29,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Total Cost": 26.21
+    },
+    "Planning": {
+      "Local Dirtied Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Written Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Hit Blocks": 8,
+      "Shared Read Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.07,
+    "Triggers": []
+  }
+]

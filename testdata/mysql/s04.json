@@ -1,0 +1,26 @@
+{
+  "json_schema_version": "2.0",
+  "query": "/* select#1 */ select `test`.`plan_lab_ext_orders`.`status` AS `status` from `test`.`plan_lab_ext_orders` where (`test`.`plan_lab_ext_orders`.`status` = 'RARE')",
+  "query_plan": {
+    "access_type": "index",
+    "covering": true,
+    "estimated_rows": 100.0,
+    "estimated_total_cost": 10.38826815642458,
+    "index_access_type": "index_lookup",
+    "index_name": "plan_lab_ext_orders_status_idx",
+    "key_columns": [
+      "status"
+    ],
+    "lookup_condition": "status = 'RARE'",
+    "lookup_references": [
+      "const"
+    ],
+    "operation": "Covering index lookup on plan_lab_ext_orders using plan_lab_ext_orders_status_idx (status = 'RARE')",
+    "schema_name": "test",
+    "table_name": "plan_lab_ext_orders",
+    "used_columns": [
+      "status"
+    ]
+  },
+  "query_type": "select"
+}

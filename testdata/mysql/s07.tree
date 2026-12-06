@@ -1,0 +1,3 @@
+-> Nested loop left join  (cost=149 rows=100) (actual time=2.54..2.86 rows=100 loops=1)
+    -> Index lookup on o using plan_lab_ext_orders_status_idx (status = 'RARE')  (cost=64.1 rows=100) (actual time=2.42..2.5 rows=100 loops=1)
+    -> Single-row index lookup on c using PRIMARY (id = o.customer_id)  (cost=0.751 rows=1) (actual time=0.00334..0.00337 rows=1 loops=100)

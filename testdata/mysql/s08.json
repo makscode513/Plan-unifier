@@ -1,0 +1,77 @@
+{
+  "json_schema_version": "2.0",
+  "query": "/* select#1 */ select `c`.`id` AS `id`,(/* select#2 */ select count(0) from `test`.`plan_lab_ext_orders` `o` where (`o`.`customer_id` = `c`.`id`)) AS `order_count` from `test`.`plan_lab_ext_customers` `c` where (`c`.`id` between 1 and 20)",
+  "query_plan": {
+    "access_type": "filter",
+    "condition": "(c.id between 1 and 20)",
+    "estimated_rows": 20.0,
+    "estimated_total_cost": 4.264679457182966,
+    "filter_columns": [
+      "c.id"
+    ],
+    "inputs": [
+      {
+        "access_type": "index",
+        "alias": "c",
+        "covering": true,
+        "estimated_rows": 20.0,
+        "estimated_total_cost": 4.264679457182966,
+        "index_access_type": "index_range_scan",
+        "index_name": "PRIMARY",
+        "key_columns": [
+          "id"
+        ],
+        "operation": "Covering index range scan on c using PRIMARY over (1 <= id <= 20)",
+        "ranges": [
+          "(1 <= id <= 20)"
+        ],
+        "schema_name": "test",
+        "table_name": "plan_lab_ext_customers",
+        "used_columns": [
+          "id"
+        ]
+      }
+    ],
+    "inputs_from_select_list": [
+      {
+        "access_type": "aggregate",
+        "dependent": true,
+        "estimated_rows": 1.0,
+        "estimated_total_cost": 3.674028736921701,
+        "functions": [
+          "count(0)"
+        ],
+        "heading": "Select #2 (subquery in projection; dependent)",
+        "inputs": [
+          {
+            "access_type": "index",
+            "alias": "o",
+            "covering": true,
+            "estimated_rows": 8.26200008392334,
+            "estimated_total_cost": 1.770342081639825,
+            "index_access_type": "index_lookup",
+            "index_name": "plan_lab_ext_orders_customer_idx",
+            "key_columns": [
+              "customer_id"
+            ],
+            "lookup_condition": "customer_id = c.id",
+            "lookup_references": [
+              "test.c.id"
+            ],
+            "operation": "Covering index lookup on o using plan_lab_ext_orders_customer_idx (customer_id = c.id)",
+            "schema_name": "test",
+            "table_name": "plan_lab_ext_orders",
+            "used_columns": [
+              "customer_id"
+            ]
+          }
+        ],
+        "operation": "Aggregate: count(0)",
+        "subquery": true,
+        "subquery_location": "projection"
+      }
+    ],
+    "operation": "Filter: (c.id between 1 and 20)"
+  },
+  "query_type": "select"
+}
