@@ -108,33 +108,25 @@ JSON используйте `-format tree -output json`.
 ## Новый план и тест
 
 1. Выполните DDL и DML, затем свой запрос с `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)`
-   в PostgreSQL, например в [db<>fiddle](https://dbfiddle.uk/). Если в интерфейсе
-   есть поля **Schema SQL** и **Query SQL**, вставьте DDL и DML в первое поле,
-   а запрос с `EXPLAIN` — во второе. Сохранённый [план из DB Fiddle](testdata/postgresql/fiddle-correlated-orders.json)
-   показывает ожидаемый формат входа.
-2. Скопируйте значение ячейки `QUERY PLAN` целиком, от `[` до `]`. Сохраните
-   как UTF-8 в `testdata/postgresql/fiddle-correlated-orders.json`. В файле
+   в PostgreSQL.
+2. Скопируйте полученный план. Сохраните
+   как UTF-8 в `testdata/postgresql/*.json`. В файле
    должен быть один нативный план без SQL и рамок таблицы. Для MySQL используйте
    `testdata/mysql/*.json` или `*.tree`, для MongoDB — `testdata/mongodb/*.json`
    в Extended JSON. При ручном запуске файл может лежать в любом каталоге.
 3. Проверьте новый файл из корня проекта. Каждую команду выполняйте отдельно.
 
    ```text
-   .\bin\plan-unifier.exe -db postgresql -input testdata/postgresql/fiddle-correlated-orders.json -output tree
-   go test ./convert -run "TestCorpus/postgresql/fiddle-correlated-orders.json" -v
+   .\bin\plan-unifier.exe -db postgresql -input testdata/postgresql/*.json -output tree
+   go test ./convert -run "TestCorpus/postgresql/*.json" -v
    ```
-
-   Если запускаете из исходников, замените `.\bin\plan-unifier.exe`
-   на `go run ./cmd/plan-unifier`.
 
 `TestCorpus` — автоматический тест, который подхватывает новые файлы из
 каталогов СУБД и проверяет преобразование, сериализацию и просмотр. В выводе
 точечной проверки найдите имя файла во вложенном тесте и отметку `PASS`.
 Все проверки запускаются командой `go test ./...`. Для проверки смысла добавьте
 функцию `Test...` в [convert/corpus_test.go](convert/corpus_test.go), загрузите
-план через `loadPlan` и проверьте нужное свойство. Для примера из DB Fiddle
-можно проверить, что есть связь `plan.Subquery` и корневой узел `Limit`
-выдал 5 строк. Выбор конкретного сканирования может зависеть от версии и настроек.
+план через `loadPlan` и проверьте нужное свойство.
 
 ## Что поддерживает прототип
 
