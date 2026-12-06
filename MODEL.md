@@ -4,10 +4,10 @@
 
 ## Как прочитать результат
 
-Из корня проекта сохраните унифицированный JSON своего плана. В примере используется выгрузка PostgreSQL из DB Fiddle. При запуске из исходников замените `.\bin\plan-unifier.exe` на `go run ./cmd/plan-unifier`.
+Из корня проекта сохраните унифицированный JSON своего плана. При запуске из исходников замените `.\bin\plan-unifier.exe` на `go run ./cmd/plan-unifier`.
 
 ```text
-.\bin\plan-unifier.exe -db postgresql -input testdata/postgresql/fiddle-correlated-orders.json -output json -output-file converted-plan.json
+.\bin\plan-unifier.exe -db postgresql -input testdata/postgresql/*.json -output json -output-file converted-plan.json
 ```
 
 1. В `plan.source` проверьте СУБД, формат и режим исходной выгрузки.
@@ -172,9 +172,9 @@
 
 ## Примеры сверки
 
-### PostgreSQL и план из DB Fiddle
+### PostgreSQL
 
-В [исходной выгрузке](testdata/postgresql/fiddle-correlated-orders.json) корень `Limit` расположен по адресу `$/0/Plan`. Сокращённый фрагмент результата для этого файла выглядит так.
+В [исходной выгрузке](testdata/postgresql/*.json) корень `Limit` расположен по адресу `$/0/Plan`. Сокращённый фрагмент результата для этого файла выглядит так.
 
 ```json
 {
